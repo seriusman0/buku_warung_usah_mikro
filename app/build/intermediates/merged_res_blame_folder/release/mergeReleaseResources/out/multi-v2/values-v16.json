@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.bukuwarung.app-mergeReleaseResources-59:/values-v16/values-v16.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Krisman\\.gradle\\caches\\transforms-4\\a0da43db406081319d782166fc5fb37e\\transformed\\appcompat-1.6.1\\res\\values-v16\\values-v16.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "5",
+                        "endColumns": "12",
+                        "endOffsets": "223"
+                    }
+                }
+            ]
+        }
+    ]
+}

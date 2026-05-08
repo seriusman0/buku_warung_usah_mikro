@@ -1,0 +1,43 @@
+                    [START]
+                       │
+                       ▼
+            ┌─────────────────────┐
+            │  Apakah sudah ada   │
+            │     database?       │
+            └─────────┬───────────┘
+                    │
+        ┌───────────┴───────────┐
+        │                       │
+        ▼                       ▼
+   [TIDAK ADA]              [ADA DATABASE]
+        │                       │
+        ▼                       ▼
+┌──────────────────┐    ┌─────────────┐
+│  SETUP WIZARD    │    │  DASHBOARD  │
+│                  │    │    UTAMA    │
+│ 1. Pilih:        │    └──────┬──────┘
+│   - Setup Baru   │           │
+│   - Import DB    │           ▼
+└────────┬─────────┘    ┌─────────────┐
+         │              │   KASIR    │
+         ▼              │   STOK     │
+┌──────────────────┐    │   LAPORAN  │
+│ INPUT INFO TOKO  │    │   SETTING  │
+│ Nama, Pemilik,   │    └────────────┘
+│ Alamat, Telp,    │
+│ Password Admin   │
+└────────┬─────────┘
+         │
+         ▼
+┌──────────────────┐
+│ SAVE TO DATABASE │
+│ & DASHBOARD      │
+└──────────────────┘
+
+
+1. Fitur stock
+- nama produk
+- harga jual (perlu auto formatting rupiah)
+- stok awal secara default 1
+- kategori (opsional, bisa diisi kemudian)
+- scan barcode (camera terbuka secara terus menerus, menghasilkan bunyi bip saat ada barcode terdeteksi, camera akan scan terus menerus, semua barcode yang terdeteksi di simpan dalam array, dengan asumsi bahwa product yang sama memiliki banyak barcode, sehingga di catat semuanya di dalam satu produk yang sama. sehingga memudahkan pengguna untuk menambahkan produk dengan cara scan barcode saja, tanpa perlu input nama produk, harga, dll berulangkali. jika barcode yang di scan sudah pernah di scan sebelumnya, maka tidak akan di tambahkan ke dalam array, sehingga tidak akan terjadi duplikasi data barcode). setelah selsai scan, pengguna bisa klik tombol selesai scan, dan kembali ke form input produk yang belum di submit, menampilkan list barcode yang sudah di scan, dan pengguna bisa menghapus barcode yang tidak valid dengan cara swipe left pada list barcode tersebut. setelah itu pengguna bisa submit produk tersebut, dan data produk akan tersimpan ke dalam database, termasuk semua barcode yang sudah di scan.

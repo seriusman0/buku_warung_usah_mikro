@@ -1,0 +1,46 @@
+Dokumen Proyek: Buku Warung Usaha Mikro
+Versi: 1.0.0 | Status: Siap Develop
+1. Ringkasan Proyek
+Buku Warung Usaha Mikro adalah aplikasi Point of Sale (POS) yang dirancang secara khusus untuk UMKM di Indonesia. Aplikasi ini beroperasi 100% tanpa jaringan internet, mendukung sinkronisasi manual antar perangkat, dan sangat dioptimalkan untuk berjalan mulus pada sistem Android lawas (minimal Android 5.0, RAM 1GB). 
+•	Tujuan Utama: Mendigitalisasi warung kecil dengan aplikasi yang ringan, stabil tanpa internet, dan mampu menghasilkan revenue komersial dalam 6 bulan. 
+•	Target Pengguna: Pemilik warung kelontong, kios sembako, agen pulsa, dan UMKM dengan 1-5 karyawan. 
+2. Arsitektur & Teknologi Utama
+Pemilihan teknologi difokuskan pada efisiensi ruang (size APK kecil) dan performa pada perangkat berspesifikasi rendah: 
+•	Pengembangan & UI: Kotlin dengan arsitektur modern menggunakan Jetpack Compose. 
+•	Penyimpanan Lokal: Room SQLite (ORM) untuk jaminan offline database yang tangguh. 
+•	Manajemen Status & Asynchronous: Kotlin Coroutines dan Kotlin Flow. 
+•	Integrasi Perangkat Keras: ML Kit untuk pemindaian barcode melalui kamera bawaan , dan kustomisasi library escpos-coffee untuk pencetakan struk via printer thermal Bluetooth. 
+•	Penghindaran Library Berat: Sengaja menghindari framework injeksi dependensi seperti Hilt/Dagger, atau Firebase untuk menjaga agar ukuran APK tetap di bawah 8 MB. 
+3. Skema Database Konseptual
+Data menstrukturkan alur bisnis tanpa membebani performa perangkat:
+•	Profil Toko (Store): Menyimpan identitas tunggal toko, nama pemilik, alamat, format pesan penutup (footer) struk, dan logo. 
+•	Inventaris (Product): Mencatat nama barang, barcode unik, harga jual, stok aktual, serta kategori. 
+•	Penjualan (Transaction & Transaction Item): Merekam data kasir, waktu transaksi, rincian produk yang terjual, subtotal, diskon, metode pembayaran, dan status transaksi. Snapshot harga diambil saat transaksi terjadi untuk mencegah perubahan riwayat jika harga barang berubah di masa depan. 
+•	Riwayat Stok (Stock Log): Pencatatan audit trail setiap kali stok bertambah atau berkurang (alasan penjualan, retur, atau penyesuaian manual). 
+4. Rancangan User Interface (UI)
+Desain UI berfokus pada kemudahan penggunaan (tanpa butuh pelatihan khusus) dengan elemen tombol yang besar dan kontras warna yang jelas untuk kenyamanan di layar HP berkualitas rendah.
+•	Layar Setup Awal (Wizard):
+o	Tampilan: Bersih dengan dua pilihan utama: "Buat Toko Baru" atau "Pulihkan Data (Import .bwdb)".
+o	Formulir: Kolom input sederhana untuk Nama Toko, Pemilik, dan Nomor Telepon.
+•	Dasbor Utama (Dashboard):
+o	Header: Nama toko pengguna dengan ringkasan tanggal hari ini.
+o	Kartu Ringkasan (Cards): Tiga kartu besar di bagian atas menampilkan Total Pendapatan Hari Ini, Jumlah Transaksi, dan Peringatan Stok Menipis.
+o	Menu Navigasi (Grid 2x2): Ikon besar untuk fitur Kasir, Manajemen Stok, Laporan Penjualan, dan Pengaturan.
+•	Layar Kasir (Point of Sale):
+o	Area Atas: Layar preview kamera mini di sudut untuk scan barcode, disandingkan dengan kolom pencarian nama produk manual.
+o	Area Tengah (Keranjang): Daftar produk yang sedang dibeli (scrollable). Terdapat tombol "+" dan "-" besar di sebelah tiap item untuk mengubah jumlah.
+o	Area Bawah (Fixed Footer): Rincian Subtotal, Diskon (bisa di-tap untuk edit), dan tombol "BAYAR" berukuran penuh yang sangat mencolok dengan angka Total Harga.
+•	Manajemen Stok:
+o	Tampilan: Daftar list-view dengan indikator warna (Hijau = Aman, Merah = Menipis).
+o	Aksi: Tombol mengambang (FAB) di sudut kanan bawah untuk tambah produk baru. Jika produk di-tap, muncul bottom sheet untuk langsung memperbarui jumlah stok dengan cepat.
+•	Layar Struk & Cetak:
+o	Tampilan: Meniru bentuk kertas struk sungguhan di layar perangkat. Tersedia dua tombol di bawahnya: "Cetak (Bluetooth)" dan "Simpan Gambar (Bagikan ke WA)".
+5. Prioritas Fitur Lengkap
+Fitur dirilis bertahap untuk menjaga stabilitas Minimum Viable Product (MVP):
+1.	Fase Prioritas (MVP): Pengaturan awal toko , modul kasir (termasuk deteksi barcode via kamera) , manajemen stok CRUD dasar , cetak struk Bluetooth dan simpan format gambar , serta ekspor/impor pencadangan lokal. 
+2.	Fase Tambahan (V1.1): Pembuatan laporan grafik ringkas (7-30 hari) , filter kategori produk , pencadangan otomatis (setiap kelipatan transaksi tertentu) , dan PIN proteksi masuk ke menu laporan/pengaturan. 
+6. Distribusi & Sistem Lisensi
+•	Aktivasi: Pengecekan lisensi dilakukan sepenuhnya secara offline menggunakan teknik enkripsi (hashing) yang dicocokkan dengan Device ID perangkat keras Android pengguna. Hal ini mencegah pengguna menyalin file aplikasi premium ke perangkat lain. 
+•	Skema Penjualan: aplikasi akan gratis, namun fitur premium (seperti laporan grafik, pencadangan otomatis, dan PIN proteksi) akan dijual dengan model lisensi satu kali bayar (one-time purchase) seharga Rp 50.000 untuk membuka semua fitur tambahan.
+•	Metode Distribusi: Fokus penyebaran APK langsung via grup/jaringan WhatsApp ke UMKM dan repositori Google Drive, menghindari komisi Play Store pada peluncuran awal. 
+
